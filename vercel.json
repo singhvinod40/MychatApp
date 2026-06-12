@@ -1,0 +1,17 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "env": {
+    "VITE_API_URL": {
+      "description": "API base URL",
+      "required": false
+    },
+    "VITE_WS_URL": {
+      "description": "WebSocket URL",
+      "required": false
+    }
+  }
+}

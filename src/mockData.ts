@@ -1,0 +1,135 @@
+import type { Conversation, Message } from './types';
+
+const generateMessages = (senderName: string, senderAvatar: string): Message[] => [
+  {
+    id: '1',
+    senderId: 'user-1',
+    senderName: senderName,
+    senderAvatar: senderAvatar,
+    content: 'Hey! How are you doing?',
+    timestamp: new Date(Date.now() - 5 * 60000),
+    isOwn: false,
+  },
+  {
+    id: '2',
+    senderId: 'current-user',
+    senderName: 'You',
+    senderAvatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=current',
+    content: 'I\'m doing great! Just working on some projects.',
+    timestamp: new Date(Date.now() - 4 * 60000),
+    isOwn: true,
+  },
+  {
+    id: '3',
+    senderId: 'user-1',
+    senderName: senderName,
+    senderAvatar: senderAvatar,
+    content: 'That sounds cool! What kind of projects?',
+    timestamp: new Date(Date.now() - 3 * 60000),
+    isOwn: false,
+  },
+  {
+    id: '4',
+    senderId: 'current-user',
+    senderName: 'You',
+    senderAvatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=current',
+    content: 'Building a modern chat app with React and animations 🚀',
+    timestamp: new Date(Date.now() - 2 * 60000),
+    isOwn: true,
+  },
+  {
+    id: '5',
+    senderId: 'user-1',
+    senderName: senderName,
+    senderAvatar: senderAvatar,
+    content: 'Wow, that\'s awesome! Can\'t wait to see it!',
+    timestamp: new Date(Date.now() - 1 * 60000),
+    isOwn: false,
+  },
+];
+
+export const mockConversations: Conversation[] = [
+  {
+    id: 'conv-1',
+    participant: {
+      id: 'user-1',
+      name: 'Sarah Anderson',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
+      status: 'online',
+    },
+    messages: generateMessages('Sarah Anderson', 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah'),
+    lastMessage: {
+      id: '5',
+      senderId: 'user-1',
+      senderName: 'Sarah Anderson',
+      senderAvatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
+      content: 'Wow, that\'s awesome! Can\'t wait to see it!',
+      timestamp: new Date(Date.now() - 1 * 60000),
+      isOwn: false,
+    },
+    unreadCount: 0,
+  },
+  {
+    id: 'conv-2',
+    participant: {
+      id: 'user-2',
+      name: 'Mike Johnson',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Mike',
+      status: 'online',
+    },
+    messages: [
+      {
+        id: '1',
+        senderId: 'user-2',
+        senderName: 'Mike Johnson',
+        senderAvatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Mike',
+        content: 'Hey, did you check the latest code?',
+        timestamp: new Date(Date.now() - 30 * 60000),
+        isOwn: false,
+      },
+    ],
+    lastMessage: {
+      id: '1',
+      senderId: 'user-2',
+      senderName: 'Mike Johnson',
+      senderAvatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Mike',
+      content: 'Hey, did you check the latest code?',
+      timestamp: new Date(Date.now() - 30 * 60000),
+      isOwn: false,
+    },
+    unreadCount: 1,
+  },
+  {
+    id: 'conv-3',
+    participant: {
+      id: 'user-3',
+      name: 'Emma Wilson',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Emma',
+      status: 'away',
+    },
+    messages: [],
+    unreadCount: 0,
+  },
+  {
+    id: 'conv-4',
+    participant: {
+      id: 'user-4',
+      name: 'David Chen',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=David',
+      status: 'offline',
+    },
+    messages: [],
+    unreadCount: 3,
+  },
+  {
+    id: 'conv-5',
+    participant: {
+      id: 'user-5',
+      name: 'Lisa Martinez',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa',
+      status: 'online',
+    },
+    messages: [],
+    unreadCount: 0,
+  },
+];
